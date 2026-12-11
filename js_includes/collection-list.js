@@ -15,15 +15,20 @@
         const m = (text || '').match(/(\d{4})(?:\D+(\d{1,2}))?(?:\D+(\d{1,2}))?/);
         return m ? m[1] + (m[2] || '0').padStart(2, '0') + (m[3] || '0').padStart(2, '0') : '0';
     };
+    // トピックス一覧と同じく，作品ごとに項目全体をリンクにする
+    const ul = Object.assign(document.createElement('ul'), { className: 'collection-items' });
+    root.append(ul);
     entries
         .map(e => ({ url: e.url, title: String(e.data['タイトル'] || ''), desc: String(e.data['説明'] || ''), key: key(String(e.data['日付'] || '')) }))
         .filter(e => e.title)
         // 日付の新しい順．同じ日付ならファイル名順
         .sort((a, b) => b.key.localeCompare(a.key) || (a.url < b.url ? -1 : a.url > b.url ? 1 : 0))
         .forEach(e => {
-            const h2 = document.createElement('h2');
-            h2.append(Object.assign(document.createElement('a'), { href: e.url, textContent: e.title }));
-            root.append(h2);
-            if (e.desc) root.append(Object.assign(document.createElement('p'), { textContent: e.desc }));
+            const a = Object.assign(document.createElement('a'), { href: e.url, className: 'collection-item' });
+            a.append(Object.assign(document.createElement('h2'), { className: 'collection-title', textContent: e.title }));
+            if (e.desc) a.append(Object.assign(document.createElement('span'), { className: 'collection-desc', textContent: e.desc }));
+            const li = document.createElement('li');
+            li.append(a);
+            ul.append(li);
         });
 })();

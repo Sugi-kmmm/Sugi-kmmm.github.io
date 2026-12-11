@@ -1,97 +1,85 @@
 @charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+/* ============================================================
+   配色（赤基調のダークモード）．色を変えるときはここだけ直す
+   ============================================================ */
+:root {
+    --bg: #111013;
+    --surface: #1b191d;
+    --surface-2: #242127;
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #e9e6ea;
+    --muted: #9c969f;
+    --accent: #e5485c;
+    --accent-soft: #ff8a98;
+    --accent-deep: #8c1b2b;
+    --radius: 14px;
+    --font: 'Inter', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+}
 
 /* Body */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     padding: 0;
-    background: #2d2d2d;
-    font-family: 'Arial', sans-serif;
-    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(1200px 500px at 50% -200px, rgba(229, 72, 92, 0.18), transparent 70%),
+        var(--bg);
+    background-attachment: fixed;
+    font-family: var(--font);
+    color: var(--text);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
 }
 
+/* fetch で読み込むヘッダー・フッターの入れ物 */
+#footer-include {
+    margin-top: auto;
+}
+
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ============================================================
+   ヘッダー（元のデザイン）
+   ============================================================ */
 header {
     background: #ae3d4b;
-    /* シンプルな単色背景 */
     text-align: center;
     padding: 8px 0;
     color: #fff;
     border-bottom: 2px solid #6a1917;
-    /* 落ち着いたアクセント */
 }
 
-/* ヘッダーのタイトル */
 header h1 {
     font-size: 40px;
-    /* 少し控えめなサイズ */
     color: #ffffff;
     margin: 6px 0;
     font-weight: bold;
-    /* 太字を控えめに */
 }
 
 header .description {
     font-size: 23px;
-    /* 小さめのフォントサイズ */
     color: #f3f2eb;
     margin: 8px 0;
     font-style: normal;
-    /* 柔らかい印象を与える */
 }
 
-/* 内容 */
-#content {
-    width: 80%;
-    max-width: 800px;
-    margin: 20px auto;
-    padding: 20px;
-    background: #3a3a3a;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-    border-radius: 8px;
-    color: #e0e0e0;
-}
-
-.post-date {
-    font-size: 0.8em;
-    /* 文字を小さくする */
-    color: #888787;
-    /* グレーにする */
-    display: block;
-    /* ブロック表示にして独立させる */
-}
-
-footer {
-    background-color: #222;
-    text-align: center;
-    padding: 20px 0;
-    font-size: 14px;
-    color: #bdbdbd;
-}
-
-/* リンクのスタイル */
-a {
-    color: #fd9191;
-    /* モダンで落ち着いた色 */
-    text-decoration: none;
-    /* 下線を削除 */
-    transition: color 0.3s ease;
-    /* ホバー時のアニメーション */
-}
-
-a:hover {
-    color: #ae3d4b;
-    /* ホバー時にアクセントカラーを適用 */
-    text-decoration: underline;
-    /* ホバー時に下線を追加（オプション） */
-}
-
-/* グローバルナビゲーション */
+/* グローバルナビゲーション
+   濃い赤を基調に，トピックス一覧と同じ動き（hover で下に赤いバー・背景がほんのり明るく） */
 .global-navi {
     background: #6a1917;
-    /* ヘッダーと調和する落ち着いた色 */
-    padding: 10px 0;
-    text-align: center;
     border-top: 1px solid #ae3d4b;
-    /* シンプルな区切り線 */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .naviyoko {
@@ -100,8 +88,10 @@ a:hover {
     padding: 0;
     display: flex;
     justify-content: center;
-    gap: 5px;
-    /* 少し広めの間隔で余裕を持たせる */
+}
+
+.naviyoko li + li {
+    border-left: 1px solid rgba(0, 0, 0, 0.25);
 }
 
 .navi-icon {
@@ -109,171 +99,282 @@ a:hover {
     justify-content: center;
     align-items: center;
     width: 130px;
-    height: 38px;
-    line-height: 38px;
-    /* 追加：高さと同じにして中央揃えを補強 */
-    background: #6a1917;
-    border: 3px solid #ae3d4b;
-    border-radius: 8px;
-    /* 角丸を小さく */
+    height: 48px;
     box-sizing: border-box;
-    transition: filter 0.3s;
-    vertical-align: middle;
-    font-size: 1.1em;
-    color: #fff;
-    font-weight: bold;
+    border-bottom: 2px solid transparent;
+    font-size: 1em;
+    font-weight: 700;
     letter-spacing: 0.05em;
+    color: #f3e4e4;
     user-select: none;
-    padding: 0;
-    /* 念のため余計なpaddingを除去 */
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .navi-icon:hover {
-    filter: brightness(1.15);
+    background: rgba(229, 72, 92, 0.22);
+    border-bottom-color: var(--accent-soft);
     color: #fff;
-    text-decoration: none !important;
-    /* 下線を確実に非表示にする */
-}
-
-/* トップへ戻るボタンのスタイル */
-.back-to-top-button {
-    display: inline-block;
-    padding: 10px 20px;
-    margin-top: 20px;
-    background-color: #ae3d4b;
-    /* ボタンの背景色 */
-    color: #fff;
-    /* テキストの色 */
     text-decoration: none;
-    /* 下線を消す */
-    border-radius: 5px;
-    /* 角を丸くする */
-    font-size: 16px;
-    text-align: center;
-    transition: background-color 0.3s ease;
-    /* ホバー時のアニメーション */
 }
 
-.back-to-top-button:hover {
-    background-color: #fd9191;
-    /* ホバー時の背景色 */
-    color: #000;
-    /* ホバー時の文字色を黒に変更 */
-    text-decoration: none;
-    /* 下線を消す */
+/* ============================================================
+   本文
+   ============================================================ */
+#content {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 880px;
+    margin: 40px auto 56px;
+    padding: 40px 48px;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface) 240px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    color: var(--text);
 }
 
-/* 画像とキャプションのコンテナ */
-.image-caption-container {
-    text-align: center;
-    /* 中央揃え */
-    margin: 20px 0;
-    /* 上下の余白 */
+.inner > *:first-child {
+    margin-top: 0;
 }
 
-/* 画像のスタイル */
-.captioned-image {
-    max-width: 100%;
-    /* 画像をコンテナ内に収める */
-    height: auto;
-    /* アスペクト比を維持 */
-    border-radius: 8px;
-    /* 角を丸くする（オプション） */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    /* 影を追加 */
-}
-
-/* キャプションのスタイル */
-.image-caption {
-    margin-top: 10px;
-    /* 画像との間隔 */
-    font-size: 14px;
-    /* キャプションの文字サイズ */
-    color: #888;
-    /* キャプションの文字色 */
-    font-style: italic;
-    /* イタリック体（オプション） */
-}
-
-/* 論文用，表のスタイル */
-.publication-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 30px 0;
-    border: 3px solid #fff;
+/* 見出し */
+.inner h2 {
     position: relative;
-}
-
-.publication-table::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background-color: #ae3d4b;
-    margin-top: -20px;
-}
-
-.publication-table::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 5px;
-    background-color: #ae3d4b;
-    margin-bottom: -20px;
-}
-
-.publication-table th,
-.publication-table td {
-    border: 1px solid #fff;
-    padding: 10px;
-    text-align: left;
-}
-
-.publication-table th:first-child,
-.publication-table td:first-child {
-    text-align: center;
-    width: 120px;
-}
-
-.publication-table th {
-    background-color: #444;
+    margin: 48px 0 18px;
+    padding: 0 0 10px 16px;
+    font-size: 1.45em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
     color: #fff;
-    border-bottom: 1px solid #fff;
+    border-bottom: 1px solid var(--line);
 }
 
-/* Githubへのリンク */
+.inner h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    width: 4px;
+    height: 1.1em;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent-soft), var(--accent-deep));
+}
+
+.inner h3 {
+    margin: 32px 0 12px;
+    font-size: 1.15em;
+    color: #fff;
+}
+
+.inner h3::before {
+    content: '■ ';
+    color: var(--accent);
+    font-size: 0.7em;
+    vertical-align: 0.15em;
+}
+
+.inner p {
+    margin: 0 0 1em;
+}
+
+.inner ul:not([class]) {
+    padding-left: 1.3em;
+}
+
+.inner ul:not([class]) li::marker {
+    color: var(--accent);
+}
+
+.inner hr {
+    border: 0;
+    height: 1px;
+    background: var(--line);
+    margin: 32px 0;
+}
+
+.inner blockquote {
+    margin: 16px 0;
+    padding: 8px 16px;
+    border-left: 3px solid var(--accent);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0 8px 8px 0;
+    color: var(--muted);
+}
+
+.inner code {
+    padding: 2px 6px;
+    font-size: 0.9em;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 4px;
+}
+
+.post-date {
+    display: block;
+    font-size: 0.8em;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+}
+
+/* トップページのトピックス一覧 */
+.news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.news-list li {
+    border-bottom: 1px solid var(--line);
+}
+
+.news-list li a {
+    display: block;
+    padding: 12px 12px 12px 14px;
+    color: var(--text);
+    border-left: 2px solid transparent;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, padding 0.2s;
+}
+
+.news-list li a:hover {
+    background: rgba(229, 72, 92, 0.08);
+    border-left-color: var(--accent);
+    padding-left: 20px;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* 作品一覧（collection.html）：トピックス一覧と同じく，項目全体がリンク */
+.collection-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.collection-items li {
+    border-bottom: 1px solid var(--line);
+}
+
+.collection-item {
+    display: block;
+    padding: 14px 12px 14px 14px;
+    color: var(--text);
+    border-left: 2px solid transparent;
+    transition: background 0.2s, border-color 0.2s, padding 0.2s;
+}
+
+.collection-item:hover {
+    background: rgba(229, 72, 92, 0.08);
+    border-left-color: var(--accent);
+    padding-left: 20px;
+    text-decoration: none;
+}
+
+/* 作品名は本文の h2 と同じ見た目（左の赤いバー付き）．一覧用に余白だけ詰める */
+.inner .collection-title {
+    margin: 0 0 4px;
+    padding: 0 0 0 16px;
+    border-bottom: none;
+}
+
+.collection-desc {
+    display: block;
+    padding-left: 16px;
+    font-size: 0.9em;
+    color: var(--muted);
+}
+
+/* フッター */
+footer {
+    padding: 28px 0;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* リンク */
+a {
+    color: var(--accent-soft);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
+}
+
+/* ============================================================
+   ボタン
+   ============================================================ */
+/* 「戻る」・論文リンクのボタン：GitHub ボタンと同じ形で，赤い枠の控えめなデザイン */
+.back-to-top-button,
+.paper-link-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0.8em 2em;
+    background: rgba(229, 72, 92, 0.1);
+    color: var(--accent-soft);
+    border: 1px solid rgba(229, 72, 92, 0.5);
+    border-radius: 999px;
+    font-size: 1em;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.back-to-top-button {
+    margin-top: 20px;
+}
+
+.paper-link-button {
+    display: flex;
+    width: fit-content;
+    margin: 20px auto;
+}
+
+.back-to-top-button:hover,
+.paper-link-button:hover {
+    color: #fff;
+    background: var(--accent);
+    text-decoration: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(229, 72, 92, 0.25);
+    transform: translateY(-2px);
+}
+
+/* GitHubへのリンク */
 .github-link-button {
     display: inline-flex;
     align-items: center;
-    background-color: #24292f;
-    color: #fff;
-    padding: 0.8em 2em;
-    /* ボタンを少し大きく */
-    border-radius: 6px;
-    /* 角丸も少し大きく */
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 1.15em;
-    /* フォントサイズもアップ */
-    transition: background 0.2s;
     margin-top: 0.5em;
+    padding: 0.8em 2em;
+    background: #0d1117;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1.05em;
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .github-link-button:hover {
-    background-color: #ae3d4b;
-    /* サイトのアクセントカラーに */
     color: #fff;
     text-decoration: none;
-    /* 下線を消す */
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(229, 72, 92, 0.15);
+    transform: translateY(-2px);
 }
 
 .github-icon {
-    height: 1.6em;
-    /* アイコンも少し大きく */
+    height: 1.4em;
     margin-right: 0.7em;
     vertical-align: middle;
 }
@@ -285,33 +386,33 @@ a:hover {
     margin: 20px 0;
 }
 
-/* 論文リンクボタン */
-.paper-link-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 20px;
-    background-color: #ae3d4b;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 5px;
-    font-size: 16px;
-    transition: background-color 0.3s ease;
-    width: fit-content;
-    margin: 20px auto;
+/* ============================================================
+   画像・動画
+   ============================================================ */
+.image-caption-container {
+    text-align: center;
+    margin: 28px 0;
 }
 
-.paper-link-button:hover {
-    background-color: #fd9191;
-    color: #000;
-    text-decoration: none;
+.captioned-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
-/* iframeのスタイル */
+.image-caption {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
 .inner iframe {
     display: block;
     margin-left: auto;
     margin-right: auto;
+    border-radius: 10px;
 }
 
 /* 動画（mp4 など）・YouTube の埋め込み（js_includes/article.js が作る） */
@@ -333,38 +434,92 @@ video.captioned-image {
     width: 100%;
     height: 100%;
     border: 0;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
-/* 研究業績の検索欄 */
+/* ============================================================
+   研究業績の個別ページの表
+   ============================================================ */
+.publication-table {
+    width: 100%;
+    margin: 24px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.publication-table th,
+.publication-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.publication-table tr:last-child th,
+.publication-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.publication-table th:first-child,
+.publication-table td:first-child {
+    width: 120px;
+    text-align: center;
+    color: var(--muted);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.03);
+    border-right: 1px solid var(--line);
+}
+
+.publication-table th {
+    background: var(--surface-2);
+    color: #fff;
+}
+
+.publication-table td.abstract p {
+    margin: 0 0 0.5em;
+}
+
+/* ============================================================
+   研究業績一覧（検索欄・タブ）
+   ============================================================ */
 .pub-search {
     display: block;
     width: 100%;
     box-sizing: border-box;
     margin: 10px 0 0;
-    padding: 10px 14px;
-    background: #2d2d2d;
-    color: #e0e0e0;
-    border: 1px solid #555;
-    border-radius: 6px;
+    padding: 12px 18px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 999px;
     font-family: inherit;
-    font-size: 1em;
+    font-size: 0.95em;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pub-search::placeholder {
+    color: var(--muted);
 }
 
 .pub-search:focus {
     outline: none;
-    border-color: #ae3d4b;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(229, 72, 92, 0.15);
 }
 
 .pub-search[hidden] {
     display: none;
 }
 
-/* 研究業績（タブ形式） */
 .publication-tabs {
     margin-top: 20px;
 }
 
+/* 年タブ（元のデザイン） */
 .pub-tablist {
     display: flex;
     align-items: flex-end;
@@ -416,9 +571,9 @@ video.captioned-image {
     align-items: center;
     gap: 6px;
     padding: 8px 18px;
-    background: #2d2d2d;
-    color: #bdbdbd;
-    border: 1px solid #555;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--line);
     border-bottom: none;
     border-radius: 6px 6px 0 0;
     font-family: inherit;
@@ -429,7 +584,7 @@ video.captioned-image {
 }
 
 .pub-tablist button:hover {
-    background: #444;
+    background: var(--surface-2);
     color: #fff;
 }
 
@@ -448,18 +603,26 @@ video.captioned-image {
 }
 
 .pub-panel {
-    background: #333;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--line);
+    border-top: none;
     padding: 10px 20px 20px;
     border-radius: 0 0 8px 8px;
     min-height: 200px;
 }
 
 .pub-category {
-    font-size: 1.05em;
-    color: #fff;
-    margin: 20px 0 8px;
+    margin: 28px 0 8px;
     padding-left: 10px;
-    border-left: 4px solid #ae3d4b;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    line-height: 1.3;
+}
+
+.inner .pub-category::before {
+    display: none;
 }
 
 .publication-list {
@@ -468,48 +631,90 @@ video.captioned-image {
     padding: 0;
 }
 
+/* 各業績（トピックス一覧と同じく，項目全体がリンク） */
 .publication-list li {
-    padding: 10px 4px;
-    border-bottom: 1px solid #4a4a4a;
-    line-height: 1.6;
+    border-bottom: 1px solid var(--line);
 }
 
-.publication-list li a {
-    font-weight: bold;
+.pub-item {
+    display: block;
+    padding: 12px 12px 12px 14px;
+    line-height: 1.7;
+    color: var(--text);
+    border-left: 2px solid transparent;
+    transition: background 0.2s, border-color 0.2s, padding 0.2s;
+}
+
+a.pub-item:hover {
+    background: rgba(229, 72, 92, 0.08);
+    border-left-color: var(--accent);
+    padding-left: 20px;
+    text-decoration: none;
+}
+
+.pub-title {
+    font-weight: 600;
+    color: var(--accent-soft);
+    transition: color 0.2s;
+}
+
+a.pub-item:hover .pub-title {
+    color: #fff;
 }
 
 .pub-meta {
     display: block;
+    margin-top: 2px;
     font-size: 0.85em;
-    color: #aaa;
+    color: var(--muted);
 }
 
 .pub-year {
     display: inline-block;
     margin-right: 8px;
-    padding: 0 6px;
+    padding: 0 8px;
     font-size: 0.8em;
+    font-weight: 600;
     color: #fff;
-    background: #6a1917;
-    border-radius: 4px;
+    background: var(--accent-deep);
+    border-radius: 999px;
 }
 
 .pub-tag {
     display: inline-block;
     margin-right: 8px;
-    padding: 0 6px;
+    padding: 0 8px;
     font-size: 0.8em;
-    color: #ddd;
-    border: 1px solid #777;
-    border-radius: 4px;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 999px;
 }
 
 .pub-empty {
-    color: #888;
+    color: var(--muted);
 }
 
-/* スマホ対応 */
+/* ============================================================
+   スマホ対応
+   ============================================================ */
 @media screen and (max-width: 800px) {
+    #content {
+        width: calc(100% - 20px);
+        margin: 20px auto 32px;
+        padding: 24px 18px;
+    }
+
+    .naviyoko {
+        flex-wrap: wrap;
+    }
+
+    .navi-icon {
+        width: 33vw;
+        max-width: 130px;
+        height: 42px;
+        font-size: 0.9em;
+    }
+
     .pub-tablist button {
         padding: 6px 12px;
     }
@@ -518,16 +723,13 @@ video.captioned-image {
         padding: 8px 12px 16px;
     }
 
-    .naviyoko {
-        flex-wrap: wrap;
-        justify-content: space-around;
+    .publication-table th:first-child,
+    .publication-table td:first-child {
+        width: 72px;
+        padding: 10px 6px;
     }
 
     .sp {
         display: none;
     }
-}
-/* 研究業績の個別ページ：抄録欄の段落 */
-.publication-table td.abstract p {
-    margin: 0 0 0.5em;
 }
