@@ -1,7 +1,7 @@
 """サイトを手元で確認するための簡易サーバー（Jekyll / Ruby は不要）．
 
 使い方（リポジトリのルートで）:
-    python tools/preview.py          （ポート 4000）
+    python tools/preview.py          （4000 から空いているポートを自動で選ぶ）
     python tools/preview.py 8080     （ポートを指定する場合）
 表示された URL をブラウザで開く．終了は Ctrl+C．
 
@@ -329,13 +329,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 4000
     handler = functools.partial(Handler, directory=str(ROOT))
     # Windows では同じポートで2つ目のサーバーが起動できてしまい，古い方が応答し続けることがあるので禁止する
     http.server.ThreadingHTTPServer.allow_reuse_address = False
-    try:
-        server = http.server.ThreadingHTTPServer(("localhost", port), handler)
-    except OSError:
-        sys.exit(f"ポート {port} は使用中です．前に起動したプレビューを Ctrl+C で止めるか，別のポートを指定してください（例 python tools/preview.py 4001）．")
-    print(f"http://localhost:{port}/ で確認できます（Ctrl+C で終了）", flush=True)
+    if len(sys.argv) > 1:  # 指定されたポートだけを使う
+        candidates = [int(sys.argv[1])]
+    else:  # 4000 から順に空いているポートを探す
+        candidates = range(4000, 4100)
+    server = None
+    for port in candidates:
+        try:
+            server = http.server.ThreadingHTTPServer(("localhost", port), handler)
+            break
+        except OSError:
+            continue
+    if server is None:
+        if len(candidates) == 1:
+            sys.exit(f"ポート {candidates[0]} は使用中です．前に起動したプレビューを Ctrl+C で止めるか，別のポートを指定してください．")
+        sys.exit(f"ポート {candidates[0]}〜{candidates[-1]} がすべて使用中です．ポートを指定してください（例 python tools/preview.py 8080）．")
+    print(f"http://localhost:{server.server_address[1]}/ で確認できます（Ctrl+C で終了）", flush=True)
     server.serve_forever()
