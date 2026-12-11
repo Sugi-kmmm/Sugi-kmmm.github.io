@@ -733,3 +733,39 @@ a.pub-item:hover .pub-title {
         display: none;
     }
 }
+
+.profile-icon {
+    width: 250px;
+}
+
+.profile-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.profile-intro .image-caption-container {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.profile-intro > p {
+    padding-left: 1.5em;
+}
+
+@media (max-width: 640px) {
+    .profile-intro {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .profile-intro .image-caption-container {
+        margin: 28px 0;
+    }
+
+    .profile-intro > p {
+        padding-left: 0;
+    }
+}
